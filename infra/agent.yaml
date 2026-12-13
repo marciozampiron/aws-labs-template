@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AWS-LABS / lab __ID__ - agente Strands no AgentCore Runtime (HTTP, IAM)
+
+Parameters:
+  Prefix: { Type: String, Default: __PREFIX__ }
+  ImageUri: { Type: String, Description: "URI da imagem do agente no ECR (com tag)" }
+  RuntimeRoleArn: { Type: String, Description: "Role de execução (crie no base.yaml)" }
+  ModelId: { Type: String, Default: us.amazon.nova-2-lite-v1:0 }
+  ModelPriceIn: { Type: String, Default: "0.33", Description: "US$ por 1M tokens de entrada (relatório de usage)" }
+  ModelPriceOut: { Type: String, Default: "2.75", Description: "US$ por 1M tokens de saída (relatório de usage)" }
+
+Resources:
+  AgentRuntime:
+    Type: AWS::BedrockAgentCore::Runtime
+    Properties:
+      AgentRuntimeName: !Sub "${Prefix}_agent"
+      RoleArn: !Ref RuntimeRoleArn
+      AgentRuntimeArtifact:
+        ContainerConfiguration:
+          ContainerUri: !Ref ImageUri
+      NetworkConfiguration:
+        NetworkMode: PUBLIC
+      ProtocolConfiguration: HTTP
+      EnvironmentVariables:
+        AWS_REGION: !Ref AWS::Region
+        MODEL_ID: !Ref ModelId
+        MODEL_PRICE_IN: !Ref ModelPriceIn
+        MODEL_PRICE_OUT: !Ref ModelPriceOut
+      Tags:
+        project: aws-labs
+        lab: __ID__
+
+Outputs:
+  AgentRuntimeArn: { Value: !GetAtt AgentRuntime.AgentRuntimeArn }

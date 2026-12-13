@@ -1,0 +1,8 @@
+.venv
+output
+**/__pycache__
+infra
+scripts
+client
+docs
+*.md

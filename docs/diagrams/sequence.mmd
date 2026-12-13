@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuário
+    participant RT as AgentCore Runtime<br/>Agente Strands
+    participant LLM as Amazon Bedrock<br/>Nova 2 Lite
+    participant SVC as TODO serviço em teste
+    U->>RT: InvokeAgentRuntime {prompt}
+    RT->>LLM: Converse (prompt + ferramentas)
+    LLM-->>RT: toolUse TODO
+    RT->>SVC: TODO chamada
+    SVC-->>RT: TODO resposta
+    RT->>LLM: Converse (toolResult)
+    LLM-->>RT: resposta final
+    RT-->>U: {answer, usage}

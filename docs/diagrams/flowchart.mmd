@@ -1,0 +1,5 @@
+flowchart TD
+    A([Pergunta]) --> B[Agente Strands]
+    B --> C{Precisa de ferramenta?}
+    C -- não --> R([Resposta com fontes])
+    C -- sim --> D[TODO ferramenta do lab] --> B

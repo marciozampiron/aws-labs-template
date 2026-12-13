@@ -1,0 +1,9 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Ocioso: Runtime publicado
+    Ocioso --> Pensando: InvokeAgentRuntime
+    Pensando --> UsandoFerramenta: toolUse
+    UsandoFerramenta --> Pensando: toolResult
+    Pensando --> Respondendo: end_turn
+    Respondendo --> Ocioso
+    note right of UsandoFerramenta: TODO estados do serviço em teste
